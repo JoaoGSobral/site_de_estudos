@@ -44,6 +44,5 @@ Cadastre textos, alternativas, gabaritos e caminhos de mídia em `src/lessons.js
 - Frases: preencha `audio` no cartão da frase em inglês. O player de gravação aparece junto ao conteúdo e pode ser usado novamente. A opção “Ouvir outra voz” usa a síntese de fala do navegador.
 - Falas do diálogo: preencha `audio` na fala correspondente.
 - Vídeo e legendas: preencha `video` e, se houver arquivo WebVTT, `legendas` na lição `no-cafe`. Por exemplo, coloque `no-cafe.mp4` em `public/videos/no-cafe.mp4` e configure `video: "/videos/no-cafe.mp4"`.
-- Vinheta: preencha `midia.vinhetaConclusao` no mesmo arquivo, por exemplo `"/audio/vinheta.mp3"`. O áudio de conclusão respeita a opção “Tocar vinheta ao concluir uma lição” na página inicial e interrompe outro áudio antes de tocar.
 
-O progresso e a preferência da vinheta são guardados no `localStorage` do navegador. Para apagar o progresso durante testes, remova a chave `ingles-do-dia-a-dia:progresso` nas ferramentas de desenvolvimento do navegador.
+O progresso é guardado no `localStorage` do navegador. Ao atualizar a página pelo navegador, esse progresso é apagado.

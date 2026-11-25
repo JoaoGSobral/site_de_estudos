@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import Vocabulario from "./Vocabulario";
-import { CHAVE_PREFERENCIA_SOM, CHAVE_PROGRESSO, licoes, midia } from "./lessons";
+import { CHAVE_PROGRESSO, licoes } from "./lessons";
 import MusicaFundo from "./MusicaFundo";
 
 
@@ -34,15 +34,6 @@ function lerProgresso() {
   } catch (erro) {
     console.error("Não foi possível ler o progresso salvo.", erro);
     return {};
-  }
-}
-
-function lerPreferenciaSom() {
-  try {
-    return localStorage.getItem(CHAVE_PREFERENCIA_SOM) === "true";
-  } catch (erro) {
-    console.error("Não foi possível ler a preferência de som.", erro);
-    return false;
   }
 }
 
@@ -320,21 +311,8 @@ function ConteudoApp({ licaoAberta, setLicaoAberta }) {
   const [etapa, setEtapa] = useState("estudo");
   const [tentativaAtual, setTentativaAtual] = useState(null);
   const [progresso, setProgresso] = useState(lerProgresso);
-  const [somAtivado, setSomAtivado] = useState(lerPreferenciaSom);
   const [aviso, setAviso] = useState("");
   const audioAtivo = useRef(null);
-  const audioVinheta = useRef(null);
-
-  function mudarPreferenciaSom(ativada) {
-    try {
-      localStorage.setItem(CHAVE_PREFERENCIA_SOM, String(ativada));
-      setAviso("");
-    } catch (erro) {
-      console.error("Não foi possível salvar a preferência de som.", erro);
-      setAviso("Não foi possível salvar sua preferência de som neste navegador.");
-    }
-    setSomAtivado(ativada);
-  }
 
   function voltarInicio() {
     setLicaoAberta(null);
@@ -390,15 +368,6 @@ function ConteudoApp({ licaoAberta, setLicaoAberta }) {
     } catch (erro) {
       console.error("Não foi possível salvar o resultado da lição.", erro);
       setAviso("O resultado foi calculado, mas não pôde ser salvo neste navegador.");
-    }
-
-    if (somAtivado && midia.vinhetaConclusao) {
-      const vinheta = audioVinheta.current || new Audio(midia.vinhetaConclusao);
-      audioVinheta.current = vinheta;
-      if (audioAtivo.current) audioAtivo.current.pause();
-      audioAtivo.current = vinheta;
-      vinheta.currentTime = 0;
-      vinheta.play().catch(falhaMidia);
     }
   }
 
@@ -464,11 +433,7 @@ function ConteudoApp({ licaoAberta, setLicaoAberta }) {
   return (
     <>
       <nav className="topbar">
-        <div className="logo">
-          
-          <span className="logo-icone" aria-hidden="true">EN</span>
-          <span>Inglês</span>
-        </div>
+        <div className="logo">FluentUp</div>
         <div className="menu">
           <button type="button" className="ativo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
             Início
@@ -498,10 +463,6 @@ function ConteudoApp({ licaoAberta, setLicaoAberta }) {
                 Ver todas as lições
               </button>
             </div>
-            <label className="preferencia-som">
-              <input type="checkbox" checked={somAtivado} onChange={(evento) => mudarPreferenciaSom(evento.target.checked)} />
-              Tocar vinheta ao concluir uma lição (quando disponível)
-            </label>
           </div>
           <VideoInicial />
         </header>

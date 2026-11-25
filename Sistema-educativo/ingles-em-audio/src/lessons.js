@@ -173,9 +173,4 @@ export const licoes = [
   },
 ];
 
-export const midia = {
-  vinhetaConclusao: "",
-};
-
 export const CHAVE_PROGRESSO = "ingles-do-dia-a-dia:progresso";
-export const CHAVE_PREFERENCIA_SOM = "ingles-do-dia-a-dia:vinheta-ativada";

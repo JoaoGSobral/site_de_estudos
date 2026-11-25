@@ -83,8 +83,6 @@ button:disabled { opacity: .58; cursor: not-allowed; }
 .botao-secundario { border: 1px solid #dcd5ec; background: #f3f0fa; color: #49377f; }
 .botao-secundario:hover:not(:disabled) { background: #e8e2f5; color: #372768; }
 
-.preferencia-som { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: .92rem; }
-.preferencia-som input { width: 18px; height: 18px; accent-color: #55419a; }
 
 .pagina-licao { max-width: 900px; }
 .voltar { margin-bottom: 28px; }
@@ -299,18 +297,6 @@ body {
   font-size: 30px;
   font-weight: 850;
   letter-spacing: -1px;
-}
-
-.logo-icone {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg, #a582ff, #6035e4
-  );
-  font-size: 25px;
 }
 
 .logo strong {
@@ -729,16 +715,6 @@ button:hover:not(:disabled) {
   color: #802c2c;
 }
 
-.preferencia-som {
-  margin-top: 18px;
-  color: #e7ddff;
-  font-size: .8rem;
-}
-
-.preferencia-som input {
-  accent-color: #a577ff;
-}
-
 /* ANIMAÇÕES */
 
 @keyframes entrar {
@@ -792,11 +768,6 @@ button:hover:not(:disabled) {
     font-size: 23px;
   }
 
-  .logo-icone {
-    width: 38px;
-    height: 38px;
-  }
-
   .cabecalho-inicial {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -838,7 +809,6 @@ button:hover:not(:disabled) {
 
 /* Ajustes finais da nova interface */
 .espaco-musica { width: 180px; flex: 0 0 180px; }
-.logo-icone { font-size: 16px; letter-spacing: .03em; }
 .hero-imagem { max-height: 390px; object-fit: contain; box-shadow: none; }
 .cartao-imagem { min-width: 0; }
 .cartao-status { flex-wrap: wrap; }
