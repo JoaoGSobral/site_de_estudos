@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import Vocabulario from "./Vocabulario";
+import VisualLicao from "./VisualLicao";
 import { CHAVE_PROGRESSO, licoes } from "./lessons";
 import MusicaFundo from "./MusicaFundo";
 
@@ -109,6 +110,7 @@ function Exercicio({ licao, aoConcluir, aoTocarAudio, aoFalharAudio }) {
   const [respostas, setRespostas] = useState([]);
   const [modoAudio, setModoAudio] = useState(false);
   const questao = licao.questoes[indice];
+  const cartaoAlvo = questao.alvo ? licao.cartoes.find((cartao) => cartao.id === questao.alvo) : null;
   const idiomaOpcoes = licao.idiomaOpcoes ?? "en";
   const resposta = respostas[indice] || null;
   const possuiAudios = licao.id === "na-mesa" && licao.cartoes.every((cartao) => cartao.audio);
@@ -165,11 +167,9 @@ function Exercicio({ licao, aoConcluir, aoTocarAudio, aoFalharAudio }) {
         </div>
       )}
       <h2 id="titulo-exercicio">{modoAudio ? "Ouça e escolha a imagem." : questao.prompt}</h2>
-      {questao.alvo && !modoAudio && (
+      {cartaoAlvo && !modoAudio && (
         <div className="alvo-imagem">
-          <span role="img" aria-label={licao.cartoes.find((cartao) => cartao.id === questao.alvo).traducao}>
-            {licao.cartoes.find((cartao) => cartao.id === questao.alvo).imagem}
-          </span>
+          <VisualLicao item={cartaoAlvo} rotulo={cartaoAlvo.traducao} />
         </div>
       )}
       {questao.frase && (
@@ -205,10 +205,12 @@ function Exercicio({ licao, aoConcluir, aoTocarAudio, aoFalharAudio }) {
             onClick={() => responder(opcao.id)}
           >
             {modoAudio ? (
-              <span className="opcao-imagem" role="img" aria-label={opcao.descricao}>{opcao.imagem}</span>
+              <VisualLicao item={opcao} rotulo={opcao.descricao} className="opcao-imagem" />
             ) : (
               <>
-                {opcao.imagem && <span className="opcao-emoji" role="img" aria-label={opcao.descricao}>{opcao.imagem}</span>}
+                {(opcao.imagem || opcao.videoImagem) && (
+                  <VisualLicao item={opcao} rotulo={opcao.descricao || opcao.rotulo} className="opcao-emoji" />
+                )}
                 <span>{opcao.rotulo}</span>
               </>
             )}

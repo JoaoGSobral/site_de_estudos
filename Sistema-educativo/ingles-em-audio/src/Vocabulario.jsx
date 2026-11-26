@@ -1,4 +1,5 @@
 import { useState } from "react";
+import VisualLicao from "./VisualLicao";
 
 function ControleAudio({ src, onPlay, onError, rotulo }) {
   const [erro, setErro] = useState(false);
@@ -62,9 +63,7 @@ export default function Vocabulario({ cartoes, aoPraticar, aoTocarAudio }) {
       </p>
 
       <div className="area-imagem animar-cartao" key={indice}>
-        <span role="img" aria-label={cartao.traducao} className="imagem-emoji">
-          {cartao.imagem}
-        </span>
+        <VisualLicao item={cartao} rotulo={cartao.traducao} className="imagem-emoji" />
       </div>
 
       <h2 lang="en" className="palavra">
