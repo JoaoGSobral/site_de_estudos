@@ -496,9 +496,9 @@ function ConteudoApp({ licaoAberta, setLicaoAberta }) {
           <div className="grade">
             {licoes.map((licao, indice) => {
               const imagens = [
-                "/imagens/licao-mesa.webp",
-                "/imagens/licao-pedido.webp",
-                "/imagens/licao-cafe.webp"
+                "/imagens/n1.png",
+                "/imagens/n2.png",
+                "/imagens/n3.png"
               ];
               const tentativa = progresso[licao.id];
               const percentual = tentativa ? Math.round((tentativa.acertos / tentativa.total) * 100) : 0;
